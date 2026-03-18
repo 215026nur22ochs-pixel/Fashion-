@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة مخمخ</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background-color: #f0f2f5; text-align: center; margin: 0; padding: 20px; }
+        .container { max-width: 500px; background: white; margin: auto; padding: 20px; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        h1 { color: #FF4B4B; }
+        .menu-btn { width: 100%; padding: 15px; margin: 10px 0; font-size: 18px; border: none; border-radius: 15px; cursor: pointer; background: #FF4B4B; color: white; transition: 0.3s; }
+        .menu-btn:hover { background: #d43f3f; }
+        .hidden { display: none; }
+        img { width: 100%; border-radius: 15px; margin-bottom: 15px; }
+        .answer { background: #e8f5e9; padding: 10px; border-radius: 10px; color: #2e7d32; font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="home-screen">
+        <h1>🧠 لعبة مخمخ 🧠</h1>
+        <p>اختر القسم الذي تريد البدء به:</p>
+        <button class="menu-btn" onclick="showScreen('fashion-screen')">👗 قسم الفاشن</button>
+        <button class="menu-btn" onclick="showScreen('celeb-screen')">🌟 من هو المشهور؟</button>
+    </div>
+
+    <div id="fashion-screen" class="hidden">
+        <h2>👗 تحدي الفاشن</h2>
+        <img src="https://i.ibb.co/LztS8vM/chanel.jpg" alt="شنطة فاشن">
+        <p>ما هي هذه الماركة؟</p>
+        <button class="menu-btn" style="background: #333;" onclick="document.getElementById('ans1').classList.toggle('hidden')">كشف الإجابة</button>
+        <div id="ans1" class="hidden answer">الإجابة: شانيل - Chanel</div>
+        <br><br>
+        <button class="menu-btn" style="background: #999;" onclick="showScreen('home-screen')">العودة للرئيسية</button>
+    </div>
+
+    <div id="celeb-screen" class="hidden">
+        <h2>🌟 من هو المشهور؟</h2>
+        <p style="color: #666;">(بانتظار صور المشاهير لإضافتها هنا)</p>
+        <button class="menu-btn" style="background: #999;" onclick="showScreen('home-screen')">العودة للرئيسية</button>
+    </div>
+</div>
+
+<script>
+    function showScreen(screenId) {
+        document.getElementById('home-screen').classList.add('hidden');
+        document.getElementById('fashion-screen').classList.add('hidden');
+        document.getElementById('celeb-screen').classList.add('hidden');
+        document.getElementById(screenId).classList.remove('hidden');
+    }
+</script>
+
+</body>
+</html>
